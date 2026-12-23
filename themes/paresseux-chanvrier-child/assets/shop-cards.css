@@ -1,0 +1,561 @@
+/* ==========================================================================
+   Boutique : cards, filtres, tri, fenêtre de confirmation
+   Fichier : paresseux-chanvrier-child/assets/shop-cards.css
+
+   SOMMAIRE
+   1. Variables (couleurs et réglages)
+   2. Page boutique : marges et grille            (format BUREAU, par défaut)
+   3. Tri et filtres
+   4. Card produit : conteneur, image, sticker, titre, prix
+   5. Card produit : options, total, quantité, ajout au panier
+   6. Fenêtre de confirmation d'ajout
+   7. Utilitaires
+   8. Media query TABLETTE  (jusqu'à 1079px)
+   9. Media query MOBILE    (jusqu'à 767px)
+
+   Les sections 1 à 7 décrivent le format bureau. Les media queries 8 et 9
+   ne contiennent que ce qui change pour leur format. Le mobile vient après la
+   tablette : il hérite de ses réglages et les écrase si besoin.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. VARIABLES
+   Classes : .product (card), .pcc-modal (fenêtre), .pcc-filters (filtres)
+   ========================================================================== */
+.product,
+.pcc-modal,
+.pcc-filters {
+  --pcc-accent: #2b7565;
+  --pcc-border: #cdd8d3;
+  --pcc-muted: #586a63;
+  --pcc-olive: #c4be00;
+  --pcc-olive-hover: #b37b54;
+  --pcc-disabled-opacity: 0.8; /* opacité des contrôles désactivés (quantité, ajout) */
+  --pcc-card-padding: 15px; /* padding de la card défini dans Elementor : sert à
+                               faire toucher l'image aux bords */
+}
+
+/* ==========================================================================
+   2. PAGE BOUTIQUE : MARGES ET GRILLE  (format bureau)
+   Classes : .elementor-location-archive (modèle d'archive Elementor),
+             .e-con.e-parent (ses conteneurs de premier niveau : titre,
+             filtres/tri, grille), ul.products (grille des cards)
+   ========================================================================== */
+
+/* Marge latérale de tous les blocs de la boutique (titre, filtres, grille) :
+   16px minimum, 48px maximum, 4% de la largeur de l'écran entre les deux */
+.elementor-location-archive > .e-con.e-parent {
+  padding-inline: clamp(16px, 4vw, 48px) !important;
+}
+
+/* Grille : nombre de colonnes fixe, cards de --pcc-card-min à --pcc-card-max,
+   l'espace restant est réparti entre les colonnes (space-between), ce qui
+   garde la première card alignée à gauche et la dernière à droite */
+.elementor-element.elementor-wc-products ul.products {
+  --pcc-cols: 3; /* nombre de colonnes */
+  --pcc-card-min: 19.5rem; /* ne pas descendre : les boutons s'empileraient */
+  --pcc-card-max: 22rem; /* taille MAXIMALE d'une card */
+  grid-template-columns: repeat(
+    var(--pcc-cols),
+    minmax(var(--pcc-card-min), var(--pcc-card-max))
+  ) !important;
+  justify-content: space-between !important;
+}
+
+/* ==========================================================================
+   3. TRI ET FILTRES
+   Classes : .woocommerce-ordering (tri généré par Elementor/WooCommerce),
+             .pcc-filters (conteneur des filtres), .pcc-filter (un bouton)
+   ========================================================================== */
+.pcc-filters {
+  --pcc-filter-min: 6rem; /* largeur MINIMALE d'un bouton de filtre */
+  --pcc-filter-max: 1fr; /* largeur MAXIMALE d'un bouton de filtre */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem; /* écart minimum entre les boutons */
+  align-items: center;
+  min-height: 43px; /* même hauteur que le tri, pour les aligner */
+  margin-bottom: 25px;
+}
+
+.pcc-filters .pcc-filter {
+  min-width: var(--pcc-filter-min);
+  max-width: var(--pcc-filter-max);
+  padding: 0.3em 1em;
+  font: inherit;
+  font-weight: bold;
+  text-align: center;
+  color: var(--pcc-accent);
+  background: transparent;
+  border: 1px solid var(--pcc-accent);
+  border-radius: 99px;
+  cursor: pointer;
+}
+
+.pcc-filters .pcc-filter:hover,
+.pcc-filters .pcc-filter.is-active {
+  color: #fff;
+  background: var(--pcc-accent);
+}
+
+.pcc-filters .pcc-filter:focus-visible {
+  outline: 2px solid var(--pcc-accent);
+  outline-offset: 2px;
+}
+
+/* Barre "Trier / Filtrer" : créée par le JS, visible seulement sur mobile
+   (voir la section 9) */
+.pcc-toolbar {
+  display: none;
+}
+
+/* ==========================================================================
+   4. CARD PRODUIT : CONTENEUR, IMAGE, STICKER, TITRE, PRIX
+   Classes : .product (une card), img.attachment-woocommerce_thumbnail (image),
+             .pcc-sticker (pastille), .woocommerce-loop-product__title (titre),
+             .pcc-price (prix "À partir de")
+   ========================================================================== */
+
+/* Image : touche les bords de la card (annule le padding de la card) */
+.woocommerce ul.products li.product a img.attachment-woocommerce_thumbnail {
+  width: calc(100% + 2 * var(--pcc-card-padding));
+  max-width: none;
+  margin: calc(-1 * var(--pcc-card-padding)) calc(-1 * var(--pcc-card-padding))
+    16px;
+  border-radius: 3px 3px 0 0;
+}
+
+/* Image : arrondi du haut et ligne sous l'image (sélecteur renforcé pour
+   passer devant le CSS généré par Elementor) */
+.elementor-element.elementor-wc-products
+  ul.products
+  li.product
+  a
+  img.attachment-woocommerce_thumbnail {
+  border-radius: 3px 3px 0 0;
+  border-bottom: 1px solid var(--pcc-border);
+}
+
+/* Sticker de sous-catégorie, en haut à gauche de l'image */
+.product .pcc-sticker {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  z-index: 2;
+  padding: 0.2em 0.7em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: black;
+  background: var(--pcc-olive);
+  border-radius: 99px;
+}
+
+/* Couleur du sticker selon la sous-catégorie (classe = slug de la catégorie) */
+.product .pcc-sticker--fleur {
+  background: var(--pcc-olive);
+  color: black;
+}
+
+.product .pcc-sticker--resine {
+  background: var(--pcc-accent);
+  color: #fff;
+}
+
+.product .pcc-sticker--huile {
+  background: var(--pcc-olive-hover);
+  color: #fff;
+}
+
+/* Titre : hauteur réservée pour 2 lignes, afin que le prix soit toujours au
+   même niveau (content-box : le padding du titre s'ajoute à la hauteur) */
+.product .woocommerce-loop-product__title {
+  box-sizing: content-box;
+  min-height: 2.4em; /* repli pour les navigateurs sans l'unité lh */
+  min-height: 2lh;
+}
+
+/* Prix "À partir de X €" puis prix de l'option choisie */
+.product .pcc-price {
+  display: block;
+  margin: 0.25rem 0 0.75rem;
+  font-weight: 700;
+  color: var(--pcc-olive-hover);
+}
+
+.product .pcc-price__from {
+  font-size: 0.8em;
+  font-weight: 400;
+  color: var(--pcc-muted);
+}
+
+/* ==========================================================================
+   5. CARD PRODUIT : OPTIONS, TOTAL, QUANTITÉ, AJOUT AU PANIER
+   Classes : .pcc-buy (bloc d'achat), .pcc-options / .pcc-option (2g, 5g, 10g),
+             .pcc-total, .pcc-actions (ligne quantité + ajout),
+             .pcc-qty / .pcc-qty__btn / .pcc-qty__input, .pcc-add, .pcc-message
+   ========================================================================== */
+.pcc-buy {
+  padding: 0;
+}
+
+/* Boutons d'options */
+.product .pcc-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.product .pcc-option {
+  padding: 0.1em 0.9em;
+  font: inherit;
+  font-weight: bold;
+  color: var(--pcc-accent);
+  background: transparent;
+  border: 1px solid var(--pcc-accent);
+  border-radius: 99px;
+  cursor: pointer;
+}
+
+.product .pcc-option:hover:not(:disabled) {
+  border-color: var(--pcc-accent);
+  background: transparent;
+}
+
+.product .pcc-option.is-active,
+.product .pcc-option.is-active:hover {
+  background: var(--pcc-accent);
+  border-color: var(--pcc-accent);
+  color: #fff;
+}
+
+.product .pcc-option:disabled {
+  opacity: 0.4;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+/* Total (quantité × prix), masqué tant qu'aucune option n'est choisie */
+.product .pcc-total {
+  margin: 0 0 0.75rem;
+}
+
+.product .pcc-total[hidden] {
+  display: none;
+}
+
+/* Ligne quantité + bouton d'ajout (le bouton passe dessous si la place manque) */
+.product .pcc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+/* Sélecteur de quantité */
+.product .pcc-qty {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--pcc-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.product .pcc-qty:has(.pcc-qty__input:disabled) {
+  opacity: var(--pcc-disabled-opacity);
+}
+
+.product .pcc-qty__btn {
+  width: 2rem;
+  padding: 0;
+  font: inherit;
+  font-size: 1.1rem;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.product .pcc-qty__btn:hover:not(:disabled) {
+  background: var(--pcc-border);
+  color: inherit;
+}
+
+.product .pcc-qty__input {
+  width: 2.5rem;
+  padding: 0;
+  font: inherit;
+  text-align: center;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  -moz-appearance: textfield;
+}
+
+.product .pcc-qty__input::-webkit-outer-spin-button,
+.product .pcc-qty__input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.product .pcc-qty__btn:disabled,
+.product .pcc-qty__input:disabled {
+  cursor: not-allowed;
+}
+
+/* Bouton "Ajouter au panier" */
+.product .pcc-add {
+  flex: 1;
+  padding: 0.4em 0.7em;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--pcc-olive);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.product .pcc-add:hover {
+  background: var(--pcc-olive-hover);
+}
+
+.product .pcc-add:disabled {
+  border: 1px solid var(--pcc-border);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-weight: 200;
+  opacity: var(--pcc-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.product .pcc-add.is-loading {
+  opacity: var(--pcc-disabled-opacity);
+}
+
+/* Message d'erreur sous le bouton */
+.product .pcc-message {
+  min-height: 1.2em;
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+}
+
+/* Contour de focus (navigation au clavier) */
+.product .pcc-option:focus-visible,
+.product .pcc-add:focus-visible,
+.product .pcc-qty__btn:focus-visible,
+.product .pcc-qty__input:focus-visible,
+.pcc-modal .pcc-modal__btn:focus-visible {
+  outline: 2px solid var(--pcc-accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   6. FENÊTRE DE CONFIRMATION D'AJOUT
+   Classes : .pcc-modal (la fenêtre), .pcc-modal__title, .pcc-modal__summary,
+             .pcc-modal__actions, .pcc-modal__btn (+ --primary),
+             .pcc-modal__close (croix)
+   ========================================================================== */
+.pcc-modal {
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  color: #1f2f29;
+  background: #fff;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.pcc-modal::backdrop {
+  background: rgba(23, 48, 42, 0.55);
+}
+
+.pcc-modal .pcc-modal__title {
+  margin: 0 0 0.5rem;
+  padding-right: 1.5rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.pcc-modal .pcc-modal__summary {
+  margin: 0 0 1.25rem;
+  color: var(--pcc-muted);
+}
+
+.pcc-modal .pcc-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pcc-modal .pcc-modal__btn {
+  flex: 1 1 auto;
+  padding: 0.7em 1em;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  color: var(--pcc-accent);
+  background: transparent;
+  border: 2px solid var(--pcc-accent);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pcc-modal .pcc-modal__btn--primary {
+  color: #fff;
+  background: var(--pcc-accent);
+}
+
+.pcc-modal .pcc-modal__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--pcc-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.pcc-modal .pcc-modal__close:hover {
+  color: #1f2f29;
+  background: var(--pcc-border);
+}
+
+/* ==========================================================================
+   7. UTILITAIRES
+   ========================================================================== */
+
+/* Card masquée par un filtre : le grid d'Elementor met display:flex sur les
+   cards, ce qui annule l'attribut hidden */
+li.product[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   8. TABLETTE : jusqu'à 1079px
+   Change : grille à 2 colonnes (cards étirées pour partager la largeur)
+   ========================================================================== */
+@media (max-width: 1079px) {
+  .elementor-element.elementor-wc-products ul.products {
+    --pcc-cols: 2;
+    --pcc-card-max: 26rem; /* ou une taille fixe, ex. 26rem, pour des cards plus
+                            petites (l'écart entre les colonnes grandit) */
+  }
+}
+
+/* ==========================================================================
+   9. MOBILE : jusqu'à 767px
+   Change : 1 colonne centrée, image moins haute, tri puis filtres centrés
+   ========================================================================== */
+@media (max-width: 767px) {
+  /* Grille : 1 colonne, card plafonnée et centrée */
+  .elementor-element.elementor-wc-products ul.products {
+    --pcc-cols: 1;
+    --pcc-card-min: 0px;
+    --pcc-card-max: 21rem;
+    justify-content: center !important;
+  }
+
+  /* Image moins haute (4/3 au lieu d'un carré) */
+  .elementor-element.elementor-wc-products
+    ul.products
+    li.product
+    a
+    img.attachment-woocommerce_thumbnail {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  /* Tri (.woocommerce-ordering) puis filtres (.pcc-filters), l'un au-dessus
+     de l'autre, sur toute la largeur et alignés bord à bord */
+  .woocommerce form.woocommerce-ordering {
+    float: none;
+    width: 100%;
+    margin: 0 0 1rem !important;
+  }
+
+  .woocommerce form.woocommerce-ordering select {
+    width: 100%;
+  }
+
+  /* Filtres : boutons de taille normale, l'écart entre eux s'adapte */
+  .pcc-filters {
+    justify-content: space-between;
+    width: 100%;
+    min-height: 0;
+    margin-bottom: 1rem;
+  }
+
+  /* Barre "Trier / Filtrer" : deux boutons côte à côte */
+  .pcc-toolbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .pcc-toolbar .pcc-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5em 1em;
+    font: inherit;
+    font-weight: 700;
+    color: var(--pcc-accent);
+    background: transparent;
+    border: 1px solid var(--pcc-accent);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  /* Petite flèche vers le bas, retournée quand le panneau est ouvert */
+  .pcc-toggle::after {
+    content: "";
+    width: 0.5em;
+    height: 0.5em;
+    margin-top: -0.2em;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+  }
+
+  .pcc-toggle[aria-expanded="true"]::after {
+    margin-top: 0.2em;
+    transform: rotate(-135deg);
+  }
+
+  /* Tri et filtres masqués tant que leur bouton n'est pas ouvert */
+  .pcc-collapsible:not(.is-open) {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   10. PETIT MOBILE : jusqu'à 450px
+   Change : les 4 filtres s'empilent en colonne, chacun sur toute la largeur
+   ========================================================================== */
+@media (max-width: 450px) {
+  .pcc-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pcc-filters .pcc-filter {
+    width: 100%;
+    max-width: none;
+  }
+}

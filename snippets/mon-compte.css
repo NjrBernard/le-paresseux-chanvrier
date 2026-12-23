@@ -1,0 +1,478 @@
+/* =====================================================================
+   PAGE MON COMPTE : complément du widget Elementor « Mon compte »
+   ---------------------------------------------------------------------
+   SOMMAIRE
+   0. Couleurs (variables)
+   1. HERO et page « Mot de passe perdu »
+   2. Onglets (menu) : ordinateur, tablette, mobile
+   3. Boutons des formulaires (communs à tous les onglets)
+   4. Onglet « Mes infos »
+   5. Onglet « Mes adresses »
+   6. Onglet « Mes commandes »
+
+   Préfixe commun des sélecteurs :
+   .pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab
+   (la classe pcc-carte-compte est posée sur le conteneur CARTE)
+   Points : 768 px = début de la tablette, 1024 px = fin, 767 px = mobile.
+   ===================================================================== */
+
+
+/* =====================================================================
+   0. COULEURS
+   ===================================================================== */
+.pcc-carte-compte {
+  --pcc-jaune: #C4BE00;
+  --pcc-jaune-ombre: #9A9500;
+  --pcc-vert: #2B7565;
+  --pcc-vert-clair: #23B2A0;
+  --pcc-texte: #1E2B29;
+  --pcc-texte-doux: #586A63;
+  --pcc-creme: #FBF6E8;
+  --pcc-marron: #8B5E3C;
+  --pcc-ombre-grise: #D5D8D3;
+}
+
+
+/* =====================================================================
+   1. HERO ET PAGE « MOT DE PASSE PERDU »
+   ===================================================================== */
+
+/* Quel HERO s'affiche ? (l'éditeur montre toujours les deux) */
+body:not(.elementor-editor-active).woocommerce-lost-password .pcc-hero-compte,
+body:not(.elementor-editor-active):not(.woocommerce-lost-password) .pcc-hero-mdp {
+  display: none !important;
+}
+
+/* Mot de passe perdu : carte étroite et centrée */
+body.woocommerce-lost-password .pcc-carte-compte {
+  width: 100%;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce .woocommerce-ResetPassword {
+  width: 100%;
+}
+
+
+/* =====================================================================
+   2. ONGLETS (MENU)
+   ===================================================================== */
+
+/* ----- 2.1 Tous écrans : survol, pastille de l'onglet actif, déconnexion ----- */
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce .woocommerce-MyAccount-navigation ul li a {
+  transition: transform .15s, background-color .15s;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce .woocommerce-MyAccount-navigation ul li a:hover {
+  transform: translateY(-3px);
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce .woocommerce-MyAccount-navigation ul li.is-active a::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background-color: var(--pcc-jaune);
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce .woocommerce-MyAccount-navigation ul li.woocommerce-MyAccount-navigation-link--customer-logout a {
+  color: var(--pcc-marron);
+}
+
+/* ----- 2.2 Tablette (768 à 1024 px) : 5 onglets égaux sur une seule ligne ----- */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce .woocommerce-MyAccount-navigation ul {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce .woocommerce-MyAccount-navigation ul li {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin: 0 !important;
+  }
+  .pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce .woocommerce-MyAccount-navigation ul li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 2px;
+    font-size: clamp(14px, 1.95vw, 16px);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce .woocommerce-MyAccount-navigation ul li.is-active a::before {
+    width: 8px;
+    height: 8px;
+    margin-right: 5px;
+  }
+}
+
+/* ----- 2.3 Mobile (767 px et moins) : liste déroulante -----
+   Le champ .pcc-select-bouton est ajouté par l'extrait « Compte – Menu déroulant mobile ». */
+.pcc-select-bouton {
+  display: none !important;
+}
+@media (max-width: 767px) {
+  .pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce .woocommerce-MyAccount-navigation {
+    position: relative;
+  }
+  .pcc-carte-compte .pcc-select-bouton {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 13px 18px;
+    font: 800 15px 'Nunito', sans-serif;
+    color: var(--pcc-texte);
+    text-align: left;
+    background: #FFFFFF;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    box-shadow: 0 3px 0 var(--pcc-ombre-grise);
+    cursor: pointer;
+  }
+  .pcc-select-nom::before {
+    content: "●";
+    margin-right: 9px;
+    color: var(--pcc-jaune);
+  }
+  .pcc-select-fleche {
+    width: 10px;
+    height: 10px;
+    margin: -4px 2px 0 0;
+    border-right: 3px solid var(--pcc-vert);
+    border-bottom: 3px solid var(--pcc-vert);
+    transform: rotate(45deg);
+  }
+  .pcc-ouvert .pcc-select-bouton {
+    border-color: var(--pcc-vert);
+  }
+  .pcc-ouvert .pcc-select-fleche {
+    margin: 4px 2px 0 0;
+    transform: rotate(-135deg);
+  }
+
+  /* La liste des onglets : cachée, puis affichée quand le menu est ouvert */
+  .pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce .woocommerce-MyAccount-navigation ul {
+    display: none !important;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 20;
+    gap: 4px;
+    margin: 0;
+    padding: 8px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(30, 43, 41, .18), 0 3px 0 var(--pcc-ombre-grise);
+  }
+  .pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce .woocommerce-MyAccount-navigation.pcc-ouvert ul {
+    display: grid !important;
+  }
+  .pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce .woocommerce-MyAccount-navigation ul li a {
+    width: 100%;
+    box-shadow: none;
+  }
+}
+
+
+/* =====================================================================
+   3. BOUTONS DES FORMULAIRES (communs à tous les onglets)
+   Concerne : Mes infos, mot de passe, adresses, mot de passe perdu.
+   Bouton principal = jaune. Bouton secondaire = contour vert.
+   ===================================================================== */
+
+/* ----- 3.1 Disposition : centrés, côte à côte ----- */
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-actions,
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab form p:has(> button) {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab form p:has(> button) {
+  margin: 28px 0 0 !important;
+}
+
+/* ----- 3.2 Taille commune à tous les boutons ----- */
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-actions button,
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab form p:has(> button) > button {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 300px;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 10px 16px !important;
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: center;
+  border-width: 2px !important;
+  border-style: solid !important;
+  border-color: var(--pcc-jaune) !important;
+}
+
+/* ----- 3.3 Bouton principal (jaune) ----- */
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-actions button.button,
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab.e-my-account-tab .woocommerce form p:has(> button) > button.button.button:not(.pcc-annuler) {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  color: var(--pcc-texte);
+  background-color: var(--pcc-jaune);
+  border-radius: 40px;
+  box-shadow: 0 5px 0 var(--pcc-jaune-ombre);
+  cursor: pointer;
+  transition: transform .15s, background-color .15s, color .15s, box-shadow .15s;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-actions button.button:hover,
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab.e-my-account-tab .woocommerce form p:has(> button) > button.button.button:not(.pcc-annuler):hover {
+  color: #FFFFFF;
+  background-color: var(--pcc-jaune);
+  box-shadow: 0 5px 0 var(--pcc-jaune-ombre);
+  transform: translateY(-3px);
+}
+
+/* ----- 3.4 Bouton secondaire (contour vert) : « Changer mon mot de passe », « Annuler » ----- */
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-actions button.button.pcc-bouton-second,
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab form p:has(> button) > button.pcc-annuler {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  color: var(--pcc-vert);
+  background-color: transparent;
+  border-color: var(--pcc-vert) !important;
+  border-radius: 40px;
+  box-shadow: 0 5px 0 var(--pcc-vert);
+  cursor: pointer;
+  transition: transform .15s, background-color .15s, color .15s, box-shadow .15s;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-actions button.button.pcc-bouton-second:hover,
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab form p:has(> button) > button.pcc-annuler:hover {
+  color: #FFFFFF;
+  background-color: var(--pcc-vert);
+  box-shadow: 0 5px 0 var(--pcc-vert-clair);
+  transform: translateY(-3px);
+}
+
+/* ----- 3.5 Mobile : boutons en colonne ----- */
+@media (max-width: 767px) {
+  .pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-actions,
+  .pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab form p:has(> button) {
+    flex-direction: column;
+  }
+  .pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-actions button,
+  .pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab form p:has(> button) > button {
+    flex: 0 0 auto;
+    width: 100% !important;
+    max-width: 300px;
+  }
+}
+
+/* ----- 3.6 Astérisque des champs obligatoires ----- */
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab form .required {
+  color: #A01010;
+  text-decoration: none;
+}
+
+
+/* =====================================================================
+   4. ONGLET « MES INFOS » : lecture par défaut, formulaire au clic
+   (le script de l'extrait « Compte – Mes infos » ajoute les classes pcc-…)
+   ===================================================================== */
+
+/* ----- 4.1 Ce qui est caché selon le mode ----- */
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce-MyAccount-content:not(.pcc-mode-infos):not(.pcc-mode-mdp) form.woocommerce-EditAccountForm,
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-mode-infos .pcc-infos-lecture,
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-mode-mdp .pcc-infos-lecture,
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-mode-infos form.woocommerce-EditAccountForm fieldset,
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-mode-mdp form.woocommerce-EditAccountForm > .form-row {
+  display: none;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-cache,
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-confirm-mdp[hidden] {
+  display: none !important;
+}
+
+/* ----- 4.2 La fiche en lecture ----- */
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-infos-lecture dl {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 12px 20px;
+  margin: 0 0 24px;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-infos-lecture dt {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pcc-texte-doux);
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-infos-lecture dd {
+  margin: 0;
+  color: var(--pcc-texte);
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--pcc-texte-doux);
+}
+
+/* ----- 4.3 Mobile ----- */
+@media (max-width: 767px) {
+  .pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-infos-lecture dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px 0;
+  }
+  .pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .pcc-infos-lecture dd {
+    margin-bottom: 12px;
+  }
+}
+
+
+/* =====================================================================
+   5. ONGLET « MES ADRESSES » : panneau crème et deux cartes blanches
+   ===================================================================== */
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab__edit-address.e-my-account-tab .woocommerce .woocommerce-MyAccount-content-wrapper:has(.woocommerce-Addresses) {
+  padding: 24px;
+  background-color: var(--pcc-creme);
+  border-radius: 20px;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab__edit-address.e-my-account-tab .woocommerce .woocommerce-Addresses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab__edit-address.e-my-account-tab .woocommerce .woocommerce-Addresses::before,
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab__edit-address.e-my-account-tab .woocommerce .woocommerce-Addresses::after {
+  content: none;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab__edit-address.e-my-account-tab .woocommerce .woocommerce-Addresses .woocommerce-Address {
+  float: none;
+  width: auto;
+  padding: 18px;
+  background-color: #FFFFFF;
+  border-radius: 16px;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab__edit-address.e-my-account-tab .woocommerce .woocommerce-Address .woocommerce-Address-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab__edit-address.e-my-account-tab .woocommerce .woocommerce-Address .woocommerce-Address-title h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab__edit-address.e-my-account-tab .woocommerce .woocommerce-Address .woocommerce-Address-title a.edit {
+  position: static;
+  float: none;
+  margin: 0;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab__edit-address.e-my-account-tab .woocommerce .woocommerce-Address address {
+  margin: 0;
+  padding: 0;
+  font-style: normal;
+  line-height: 1.6;
+  background: none;
+  border: 0;
+}
+@media (max-width: 767px) {
+  .pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab__edit-address.e-my-account-tab .woocommerce .woocommerce-Addresses {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* =====================================================================
+   6. ONGLET « MES COMMANDES »
+   ===================================================================== */
+
+/* ----- 6.1 Messages d'information : « Aucune commande », « Commande annulée »… ----- */
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce .woocommerce-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 20px;
+  padding: 24px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  color: var(--pcc-texte);
+  background-color: var(--pcc-creme);
+  border: 0;
+  border-radius: 20px;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce .woocommerce-info::before {
+  content: none;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce .woocommerce-info a.button.button {
+  order: 2;
+  float: none;
+  margin: 0;
+  padding: 12px 32px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  color: var(--pcc-texte);
+  background-color: var(--pcc-jaune);
+  border-radius: 40px;
+  box-shadow: 0 5px 0 var(--pcc-jaune-ombre);
+  transition: transform .15s;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce .woocommerce-info a.button.button:hover {
+  color: #FFFFFF;
+  background-color: var(--pcc-jaune);
+  transform: translateY(-3px);
+}
+
+/* ----- 6.2 Boutons du tableau : Payer, Voir, Annuler, Annuler ma commande ----- */
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce table.shop_table th.woocommerce-orders-table__header-order-actions,
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce table.shop_table td.woocommerce-orders-table__cell-order-actions {
+  text-align: center;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce table.shop_table td a.button.button.button {
+  display: inline-block;
+  margin: 7px 8px;
+  padding: 9px 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--pcc-texte);
+  background-color: var(--pcc-jaune);
+  border: 2px solid var(--pcc-jaune);
+  border-radius: 40px;
+  box-shadow: 0 4px 0 var(--pcc-jaune-ombre);
+  transition: transform .15s;
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce table.shop_table td a.button.button.button:hover {
+  color: #FFFFFF;
+  transform: translateY(-3px);
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce table.shop_table td a.button.button.button.cancel,
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce table.shop_table td a.button.button.button.pcc-retract {
+  color: var(--pcc-vert);
+  background-color: transparent;
+  border-color: var(--pcc-vert);
+  box-shadow: 0 4px 0 var(--pcc-vert);
+}
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce table.shop_table td a.button.button.button.cancel:hover,
+.pcc-carte-compte .elementor-widget-woocommerce-my-account .e-my-account-tab .woocommerce table.shop_table td a.button.button.button.pcc-retract:hover {
+  color: #FFFFFF;
+  background-color: var(--pcc-vert);
+  box-shadow: 0 4px 0 var(--pcc-vert-clair);
+}
+
+/* ----- 6.3 Mention sous l'état de la commande (« Annulable jusqu'au… ») ----- */
+.pcc-carte-compte .pcc-annul-info {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--pcc-texte-doux);
+}

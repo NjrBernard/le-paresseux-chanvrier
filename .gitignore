@@ -1,0 +1,20 @@
+# Tout ignorer par défaut
+/*
+!.gitignore
+!README.md
+
+# Thèmes : seulement le thème enfant
+!/themes/
+/themes/*
+!/themes/paresseux-chanvrier-child/
+
+# Plugins : seulement vos plugins maison
+!/plugins/
+/plugins/*
+!/plugins/paresseux-*/
+# Extension écrite pour la boutique
+!/plugins/pcc-coin-admin/
+
+# Extraits de code et documentation
+!/snippets/
+!/docs/

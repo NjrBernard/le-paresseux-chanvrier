@@ -1,0 +1,122 @@
+/* Bandeaux WooCommerce : teal, pointillés vert foncé #2B7565 */
+body .woocommerce-message,
+body .woocommerce-info,
+body .woocommerce-error {
+  background: #EEF9F7;
+  color: #1B6F64;
+  font-family: "Fredoka", sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  border: 2px dashed #2B7565;
+  border-radius: 16px;
+  padding: 14px 22px 14px 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+body .woocommerce-message::before,
+body .woocommerce-info::before,
+body .woocommerce-error::before {
+  color: #23B2A0;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 22px;
+}
+
+/* Info = olive, erreur = rouge doux */
+body .woocommerce-info  { border-color: #C4BE00; background: #FFFDF3; color: #5A5700; }
+body .woocommerce-info::before  { color: #C4BE00; }
+body .woocommerce-error { border-color: #C0504D; background: #FDF3F2; color: #8A2F2C; }
+body .woocommerce-error::before { color: #23B2A0; }
+
+body .woocommerce-message a:not(.button):not(.restore-item) {
+  color: #1B6F64;
+  text-decoration: underline;
+}
+
+/* Bouton « Annuler » et « Voir le panier » */
+body .woocommerce-message .restore-item,
+body .woocommerce-message .button {
+  order: 2;
+  margin-left: auto;
+  float: none;
+  display: inline-block;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.2;
+  text-decoration: none;
+  color: #fff;
+  background: #23B2A0;
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 22px;
+  box-shadow: 0 3px 0 #1B7F72;
+  transition: background .15s, color .15s, box-shadow .15s;
+}
+
+body .woocommerce-message .restore-item:hover,
+body .woocommerce-message .button:hover {
+  background: #FCF3E3;
+  color: #2A2A2A;
+  box-shadow: 0 3px 0 #2B7565;
+}
+
+/* Page Commande : encart d'erreurs (liste) */
+body ul.woocommerce-error {
+  display: block;
+  position: relative;
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 16px 22px 16px 56px;
+  background: #FDF3F2;
+  border: 2px dashed #2B7565;
+  color: #1B6F64;
+}
+body ul.woocommerce-error::before {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  transform: none;
+  color: #23B2A0;
+}
+body ul.woocommerce-error li {
+  list-style: none;
+  margin: 4px 0;
+  padding: 0;
+  color: #1B6F64;
+  font-family: "Fredoka", sans-serif;
+  font-size: 16px;
+  transition: color .15s;
+  cursor: pointer;
+}
+body ul.woocommerce-error li strong,
+body ul.woocommerce-error li a {
+  color: #2B7565;
+  font-weight: 600;
+}
+/* Survol : toute la ligne en turquoise */
+body ul.woocommerce-error li:hover,
+body ul.woocommerce-error li:hover strong,
+body ul.woocommerce-error li:hover a {
+  color: #23B2A0;
+}
+
+/* Message « Désolé, aucun moyen de paiement » : pas de bandeau */
+body .wc_payment_methods .woocommerce-info,
+body .woocommerce-checkout-payment .woocommerce-info {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Supprimer le cadre vert des champs « valides » (ex. France) */
+body .woocommerce form .form-row.woocommerce-validated input.input-text,
+body .woocommerce form .form-row.woocommerce-validated select,
+body .woocommerce form .form-row.woocommerce-validated .select2-container .select2-selection {
+  border-color: #FFFFFF !important;
+  box-shadow: none !important;
+  outline: none !important;
+}

@@ -111,6 +111,10 @@ Les onglets deviennent un menu déroulant.
 |---|---|
 | <img src="docs/coin-admin/mobile-a-faire.png" width="240"> | <img src="docs/coin-admin/mobile-produits.png" width="240"> |
 
+## Le guide remis au client
+
+Extrait du guide écrit pour le commerçant : [Le guide du coin admin (PDF)](docs/guide/Guide-coin-admin.pdf).
+
 ## Contenu du dépôt
 
 | Dossier | Contenu |
@@ -121,6 +125,7 @@ Les onglets deviennent un menu déroulant.
 | `docs/maquettes/` | Quelques maquettes de travail |
 | `docs/avant-apres/` | Captures complètes |
 | `docs/coin-admin/` | Captures du coin admin |
+| `docs/guide/` | Extrait du guide remis au client |
 | `docs/connexion/` | Captures de la connexion et de l'inscription |
 
 Le dépôt ne contient ni base de données, ni sauvegardes, ni extensions payantes.
